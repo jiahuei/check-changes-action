@@ -1,10 +1,14 @@
 # Check Changes Action
 
-This GitHub Action checks if changes were made in a list of directories.
+This GitHub Action checks if changes were made in a list of directory or file paths.
 
 ## Inputs
 
-- `watch-dirs`: Space-delimited list of directories to look for changes.
+- `watch-dirs`: Space-delimited list of directory or file path prefixes to look for changes.
+
+  Each entry is interpreted as a basic regular expression anchored to the start of the
+  changed path. Escape regular expression characters when matching them literally, and
+  append `$` to match a file path exactly.
 
 ## Outputs
 
@@ -24,7 +28,7 @@ jobs:
         uses: jiahuei/check-changes-action@v0
         id: check
         with:
-          watch-dirs: "src/python/ docker/ .github/"
+          watch-dirs: 'src/python/ docker/ \.github/workflows/ci\.yml$'
 
   # Only run if there are changes
   tests:
